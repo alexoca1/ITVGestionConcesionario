@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos básicos para la página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concesionario de Coches - ITV</title>
+   
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    
+    <div class="container">
+        <!-- Header con logo y título -->
+        <header class="header">
+            
+            <h1>
+                <img src="css/img/icono.png" alt="Icono de coche" style="width: 100px; height: 100px; vertical-align: middle;">
+                Concesionario de Coches
+            </h1>
+            <!-- Subtítulo descriptivo -->
+            <p class="subtitle">Sistema de gestión ITV profesional</p>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!--
+                SECCIÓN 1: Formulario inicial para capturar datos del cliente.
+                Se oculta al generar los formularios de vehículos.
+            -->
+            <section class="form-section">
+                <h2>📋 Formulario ITV</h2>
+            
+                <div class="bloque1">
+                    <div class="input-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" placeholder="Ingrese su nombre" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="apellidos">Apellidos</label>
+                        <input type="text" id="apellidos" placeholder="Ingrese sus apellidos" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="razonSocial">Razón Social</label>
+                        <input type="text" id="razonSocial" placeholder="Empresa o particular" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="nAutos">Nº de Vehículos</label>
+                        <input type="text" id="nAutos" placeholder="Cantidad de vehículos" required>
+                    </div>
+                </div>
+                
+                <button onclick="enviar()" id="enviar" class="btn-primary">
+                    Generar Formularios
+                </button>
+            </section>
+
+            <!--
+                SECCIÓN 2: Contenedor para formularios dinámicos de vehículos.
+                Se genera con JavaScript al hacer clic en "Generar Formularios".
+            -->
+            <div class="formulario" id="formularios"></div>
+
+            <!--
+                SECCIÓN 3: Resultados finales (información del cliente, total a pagar, estado ITV, observaciones).
+                Se muestra solo después de calcular y ocultar las secciones anteriores.
+            -->
+            <section id="muestra" class="results-section">
+                <!-- Tarjeta con información del cliente -->
+                <div class="info-card">
+                    <div class="informacion" id="informacion">
+                        <h3>👤 Información del Cliente</h3>
+                    </div>
+                </div>
+
+                <!-- Tarjeta con el total a pagar -->
+                <div class="info-card">
+                    <div class="total">
+                        <h3>💰 Total a Pagar</h3>
+                        <div class="total-amount">
+                            <span id="total">€0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta con el estado de la ITV -->
+                <div class="info-card">
+                    <div id="resultados" class="resultados">
+                        <h3>✅ Estado ITV</h3>
+                        <div class="status-content">
+                            <span id="raprobado"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta con observaciones (ancho completo) -->
+                <div class="info-card full-width">
+                    <div class="observacion">
+                        <h3>📝 Observaciones</h3>
+                        <div class="observations-content">
+                            <span id="robservaciones"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script principal con lógica de la aplicación -->
+    <script src="js/script.js"></script>
+</body>
+</html>
